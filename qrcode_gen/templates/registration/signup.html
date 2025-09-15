@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page" style="max-width: 500px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="color: #4a5568; font-size: 2rem; margin-bottom: 10px;">Ro'yxatdan O'tish</h2>
+        <p style="color: #718096;">Yangi hisob yaratish uchun ma'lumotlarni to'ldiring</p>
+    </div>
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-error">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <form method="post" style="margin-top: 30px;">
+        {% csrf_token %}
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="{{ form.first_name.id_for_label }}">
+                    <i style="margin-right: 8px;">👨</i>Ism
+                </label>
+                {{ form.first_name }}
+                {% if form.first_name.errors %}
+                    <div style="color: #e53e3e; font-size: 14px; margin-top: 5px;">
+                        {{ form.first_name.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="{{ form.last_name.id_for_label }}">
+                    <i style="margin-right: 8px;">👨‍💼</i>Familiya
+                </label>
+                {{ form.last_name }}
+                {% if form.last_name.errors %}
+                    <div style="color: #e53e3e; font-size: 14px; margin-top: 5px;">
+                        {{ form.last_name.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">
+                <i style="margin-right: 8px;">👤</i>Foydalanuvchi nomi
+            </label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <div style="color: #e53e3e; font-size: 14px; margin-top: 5px;">
+                    {{ form.username.errors }}
+                </div>
+            {% endif %}
+            <small style="color: #718096; font-size: 12px;">Faqat harflar, raqamlar va @/./+/-/_ belgilar ishlatiladi</small>
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">
+                <i style="margin-right: 8px;">📧</i>Email manzili
+            </label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div style="color: #e53e3e; font-size: 14px; margin-top: 5px;">
+                    {{ form.email.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.password1.id_for_label }}">
+                <i style="margin-right: 8px;">🔒</i>Parol
+            </label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+                <div style="color: #e53e3e; font-size: 14px; margin-top: 5px;">
+                    {{ form.password1.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.password2.id_for_label }}">
+                <i style="margin-right: 8px;">🔐</i>Parolni tasdiqlash
+            </label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                <div style="color: #e53e3e; font-size: 14px; margin-top: 5px;">
+                    {{ form.password2.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Parol kuchi indikatori -->
+        <div style="margin-bottom: 25px;">
+            <div id="password-strength" style="height: 4px; background: #e2e8f0; border-radius: 2px; overflow: hidden;">
+                <div id="strength-bar" style="height: 100%; width: 0%; background: #e53e3e; transition: all 0.3s ease;"></div>
+            </div>
+            <small id="strength-text" style="color: #718096; font-size: 12px; margin-top: 5px;">Parol kuchini tekshirish</small>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label style="display: flex; align-items: flex-start; font-weight: normal; color: #718096; cursor: pointer;">
+                <input type="checkbox" name="terms_accepted" required style="margin-right: 10px; margin-top: 2px; transform: scale(1.2);">
+                <span style="font-size: 14px;">
+                    Men <a href="#" style="color: #667eea; text-decoration: none;">Foydalanish shartlari</a> va 
+                    <a href="#" style="color: #667eea; text-decoration: none;">Maxfiylik siyosati</a>ni o'qidim va roziman
+                </span>
+            </label>
+        </div>
+
+        <button type="submit" class="submit-btn" style="width: 100%; margin-bottom: 20px;">
+            <span style="margin-right: 8px;">🎉</span>Hisob Yaratish
+        </button>
+        
+    </form>
+
+    <!-- Social Signup (ixtiyoriy) -->
+    <div style="margin-top: 30px; text-align: center;">
+        <p style="color: #718096; margin-bottom: 20px; position: relative;">
+            <span style="background: rgba(255,255,255,0.95); padding: 0 15px;">yoki</span>
+            <span style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #e2e8f0; z-index: -1;"></span>
+        </p>
+        
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <button type="button" style="background: #4285f4; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500;">
+                <span>📧</span>Google bilan
+            </button>
+            <button type="button" style="background: #1877f2; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500;">
+                <span>📘</span>Facebook bilan
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Signup sahifasi uchun qo'shimcha stillar */
+.page input[type="text"],
+.page input[type="email"],
+.page input[type="password"] {
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.page input[type="text"]:focus,
+.page input[type="email"]:focus,
+.page input[type="password"]:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .page {
+        padding: 20px !important;
+        margin: 0 10px !important;
+    }
+    
+    .form-group:first-child {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+
+
+{% endblock %}

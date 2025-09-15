@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page">
+    <h2 style="margin-bottom: 30px; color: #2d3748;">My QR Codes</h2>
+    
+    {% if qr_codes %}
+    <div class="qr-list">
+        {% for qr in qr_codes %}
+        <div class="qr-item">
+            <div class="qr-item-header">
+                <span class="qr-item-id">{{ qr.id }}</span>
+                <span class="qr-item-count">Views: {{ qr.view_count }}</span>
+            </div>
+            <div class="qr-item-content">
+                <div class="qr-item-image">
+                    <a href="{% url 'increment_view' qr.id %}">
+                        <img src="data:image/png;base64,{{ qr.image_base64 }}" alt="QR Code">
+                    </a>
+                </div>
+                <div class="qr-item-info">
+                    <div style="margin-bottom: 10px;">
+                        <strong>Type:</strong> 
+                        <span class="qr-type-badge">{{ qr.qr_type|upper }}</span>
+                    </div>
+                    <div class="qr-item-text">{{ qr.content }}</div>
+                    <div class="qr-date">
+                        Created: {{ qr.created_at|date:"M d, Y" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-qr-codes">
+        <div class="icon">📱</div>
+        <h3>No QR codes yet</h3>
+        <p>Generate your first QR code to see it here!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

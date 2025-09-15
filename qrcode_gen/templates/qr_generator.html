@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page">
+    <h2 style="margin-bottom: 30px; color: #2d3748;">Create New QR Code</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="qr_type">Type:</label>
+            <select id="qr_type" name="qr_type" required>
+                <option value="text" {% if form.qr_type.value == 'text' %}selected{% endif %}>Text</option>
+                <option value="url" {% if form.qr_type.value == 'website' %}selected{% endif %}>Website Link</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="content">Content:</label>
+            <input type="text" id="content" name="content" placeholder="Enter text or website URL..." value="{{ form.content.value|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="color">Color:</label>
+            <input type="color" id="color" name="color" class="color-input" value="{{ form.color.value|default:'#000000' }}">
+        </div>
+
+        <button type="submit" class="submit-btn">Generate QR Code</button>
+    </form>
+
+    {% if qr_code %}
+    <div class="qr-preview">
+        <h3 style="color: #4a5568; margin-bottom: 15px;">Your QR Code</h3>
+        <img src="data:image/png;base64,{{ qr_code.image_base64 }}" alt="Generated QR Code">
+        <div class="button-group">
+            <a href="{% url 'download_qr' qr_code.id %}" class="download-btn">
+                📥 Download QR Code
+            </a>
+            <form method="post" action="{% url 'save_qr_code' %}" style="display: inline;">
+                {% csrf_token %}
+                <input type="hidden" name="qr_id" value="{{ qr_code.id }}">
+                <button type="submit" class="submit-btn">💾 Save to My QR Codes</button>
+            </form>
+        </div>
+        
+       
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

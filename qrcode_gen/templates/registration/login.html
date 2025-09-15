@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page" style="max-width: 450px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="color: #4a5568; font-size: 2rem; margin-bottom: 10px;">Tizimga Kirish</h2>
+        <p style="color: #718096;">Hisobingizga kirishingiz uchun ma'lumotlarni kiriting</p>
+    </div>
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-error">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <form method="post" style="margin-top: 30px;">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">
+                <i style="margin-right: 8px;">👤</i>Foydalanuvchi nomi yoki Email
+            </label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <div style="color: #e53e3e; font-size: 14px; margin-top: 5px;">
+                    {{ form.username.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.password.id_for_label }}">
+                <i style="margin-right: 8px;">🔒</i>Parol
+            </label>
+            {{ form.password }}
+            {% if form.password.errors %}
+                <div style="color: #e53e3e; font-size: 14px; margin-top: 5px;">
+                    {{ form.password.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label style="display: flex; align-items: center; font-weight: normal; color: #718096; cursor: pointer;">
+                <input type="checkbox" name="remember_me" style="margin-right: 10px; transform: scale(1.2);">
+                Meni eslab qol
+            </label>
+        </div>
+
+        <button type="submit" class="submit-btn" style="width: 100%; margin-bottom: 20px;">
+            <span style="margin-right: 8px;">🚀</span>Kirish
+        </button>
+
+
+        <div style="text-align: center; padding: 20px 0; border-top: 1px solid #e2e8f0;">
+            <p style="color: #718096; margin-bottom: 15px;">Hisobingiz yo'qmi?</p>
+            <a href="{% url 'signup' %}" class="download-btn" style="display: inline-block; padding: 12px 24px;">
+                <span style="margin-right: 8px;">✨</span>Ro'yxatdan o'tish
+            </a>
+        </div>
+    </form>
+
+
+</div>
+
+<style>
+/* Login sahifasi uchun qo'shimcha stillar */
+.page input[type="text"],
+.page input[type="email"],
+.page input[type="password"] {
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.page input[type="text"]:focus,
+.page input[type="email"]:focus,
+.page input[type="password"]:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+}
+
+.social-btn {
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+</style>
+{% endblock %}
